@@ -1,6 +1,6 @@
 # EX01 Developing a Simple Webserver
 
-# Date:21/11/2026
+# Date:29/11/2026
 
 # AIM:
 To develop a simple webserver to serve html pages and display the configuration details of laptop.
@@ -25,183 +25,128 @@ Testing the webserver.
 ```
 from http.server import HTTPServer, BaseHTTPRequestHandler
 content=    """
-   <html>
+   <!DOCTYPE html>
+<html>
 <head>
-    <title>Student timetable</title>
-    <style>
-        
-        table,tr,th,td{
-            border: 3px, solid rgb(93, 11, 11);
-            border-collapse: auto;
-            padding: 5px;
-        }
-        table{
-            margin-left: auto;
-            margin-right: auto;
-            height: 250px;
-            width: 800px;
-         
-        }
+    <title>Laptop Configuration</title>
 
+<style>
 
     body {
-        background-color: #897fb99e;
-        font-family: Georgia;
+        background-color: #FAF7F2;
+        font-family: Arial, sans-serif;
     }
 
     h2 {
-        color: #45205F;
-        text-align: center;
+        color: #5D4037;
     }
 
     table {
+        width: 70%;
+        margin: 30px auto;
+        border-collapse: collapse;
         background-color: white;
-        border: 3px solid #45205F;
-        border-collapse: separate;
-        border-spacing: 3px;
-        margin: auto;
     }
 
     th {
-        background-color: #6C4AB6;
+        background-color: #5D4037;
         color: white;
         padding: 12px;
     }
 
     td {
-        background-color: #EDE7F6;
-        color: #222;
         padding: 12px;
+        text-align: center;
+        border: 1px solid #D7CCC8;
     }
 
-    tr:nth-child(even) td {
-        background-color: #DCD0F0;
+    tr:nth-child(even) {
+        background-color: #EFEBE9;
     }
 
-    td:first-child {
-        background-color: #B39DDB;
-        color: #24113D;
-        font-weight: bold;
+    tr:hover {
+        background-color: #D7CCC8;
     }
 
-    </style>
+
+</style>
 </head>
 <body>
-    <center> 
-        <img src="sec-logo-01as.png"  width="800"  height="300"   alt="logo">
-    </center>
-    <table>
-        <caption><h2><b>SLOT TIMETABLE - ANUSIYA S (26011141) </b></h2></caption>
-        <tr>
-            <th>Day/ Time</th>
-            <th>8:00 to 9:30</th>
-            <th>9:45 to 11:15</th>
-            <th>11:30 to 12:15</th>
-            <th>12:30 to 1:00</th>
-            <th>1:15 to 2:45</th>
-            <th>3:00 to 4:30</th>
-        </tr>
-        <tr>
-            <td><b>Monday</b></td>
-            <td>FWAD</td>
-            <td>PP</td>
-            <td>Free Slot</td>
-            <td>LUNCH</td>
-            <td>Free Slot</td>
-            <td>DE</td>
-        </tr>
-        <tr>
-            <td><b>Tuesday</b></td>
-            <td>FWAD</td>
-            <td>Free Slot</td>
-            <td>Mentor meeting</td>
-            <td>LUNCH</td>
-            <td>Free Slot</td>
-            <td>EDM</td>
-        </tr>
-        <tr>
-            <td><b>Wednesday</b></td>
-            <td>PP</td>
-            <td>Free Slot</td>
-            <td>Mentor meeting</td>
-            <td>LUNCH</td>
-            <td>Free Slot</td>
-            <td>Free Slot</td>
-        </tr>
-        <tr>
-            <td><b>Thursday</b></td>
-            <td>PP</td>
-            <td>SNM</td>
-            <td>Mentor meeting</td>
-            <td>LUNCH</td>
-            <td>PS</td>
-            <td>DE</td>
-        </tr>
-           <tr>
-            <td><b>Friday</b></td>
-            <td>SNM</td>
-            <td>Free Slot</td>
-            <td>Mentor meeting</td>
-            <td>LUNCH</td>
-            <td>Free Slot</td>
-            <td>Free Slot</td>
-        </tr>
-        <tr>
-            <td><b>Saturday</b></td>
-            <td>PS</td>
-            <td>Free Slot</td>
-            <td>Mentor meeting</td>
-            <td>LUNCH</td>
-            <td>FWAD</td>
-            <td>EDM</td>
-        </tr>
-    </table>
-    <br>
-    <br>
-    <br>
 
-    <table>
+    <h2 align="center">Laptop Configuration</h2>
+
+    <table border="1" cellpadding="10" cellspacing="0" align="center">
         <tr>
             <th>S.No</th>
-            <th>Subject Code</th>
-            <th>Subject Name</th>
+            <th>Component</th>
+            <th>Configuration</th>
+        </tr>
+
+        <tr>
+            <td>1</td>
+            <td>Laptop Brand</td>
+            <td>Acer</td>
         </tr>
         <tr>
-            <td>1.</td>
-            <td>19AI414</td>
-            <td>Fundamentals of Web Application Development (FWAD)</td>
+            <td>2</td>
+            <td>Model</td>
+            <td>TravelLite TL15-53M-G2</td>
         </tr>
         <tr>
-            <td>2.</td>
-            <td>19AI301</td>
-            <td>Python Programming (PP)</td>
+            <td>3</td>
+            <td>Processor</td>
+            <td>Intel Core 5 210H</td>
         </tr>
         <tr>
-            <td>3.</td>
-            <td>19AI302</td>
-            <td>Engineering Design and Modelling (EDM)</td>
+            <td>4</td>
+            <td>Processor Speed</td>
+            <td>2.20 GHz</td>
         </tr>
         <tr>
-            <td>4.</td>
-            <td>SH1105</td>
-            <td>Public Speaking (PS)</td>
+            <td>5</td>
+            <td>Processor Cores</td>
+            <td>8 Cores</td>
         </tr>
         <tr>
-            <td>5.</td>
-            <td>19EE404</td>
-            <td>Digital Electronics (DE)</td>
+            <td>6</td>
+            <td>Logical Processors</td>
+            <td>12</td>
         </tr>
         <tr>
-            <td>6.</td>
-            <td>SH2211</td>
-            <td>Statistics and Numerical Methods (SNM)</td>
+            <td>7</td>
+            <td>RAM</td>
+            <td>16 GB</td>
+        </tr>
+        <tr>
+            <td>8</td>
+            <td>Operating System</td>
+            <td>Windows 11 Home Single Language</td>
+        </tr>
+        <tr>
+            <td>9</td>
+            <td>System Type</td>
+            <td>64-bit</td>
+        </tr>
+        <tr>
+            <td>10</td>
+            <td>BIOS Mode</td>
+            <td>UEFI</td>
+        </tr>
+        <tr>
+            <td>11</td>
+            <td>Secure Boot</td>
+            <td>Enabled</td>
+        </tr>
+        <tr>
+            <td>12</td>
+            <td>System Manufacturer</td>
+            <td>Acer</td>
         </tr>
     </table>
-    <br>
-    <br>
+
 </body>
 </html>
- """
+"""
 
 class MyServer(BaseHTTPRequestHandler):
     def do_GET(self):
@@ -213,7 +158,6 @@ class MyServer(BaseHTTPRequestHandler):
 print("This is my webserver")
 server_address=('',8000)
 httpd=HTTPServer(server_address,MyServer)
-
 
 ```
 # OUTPUT:
