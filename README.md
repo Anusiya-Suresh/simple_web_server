@@ -161,5 +161,9 @@ httpd=HTTPServer(server_address,MyServer)
 
 ```
 # OUTPUT:
+
+![alt text](./image.png)
+
+
 # RESULT:
 The program for implementing simple webserver is executed successfully.
